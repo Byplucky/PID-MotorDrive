@@ -1,0 +1,37 @@
+# Keil MDK-ARM
+*.uvguix.*
+*.bak
+*.ddk
+*.edk
+*.lst
+*.lnp
+*.mpf
+*.mpj
+*.omf
+*.plg
+*.rpt
+*.tmp
+*.__i
+*._ia
+*.crf
+*.d
+*.o
+*.axf
+*.tra
+*.dep
+JLinkLog.txt
+JLinkSettings.ini
+
+# Build outputs
+Objects/
+Listings/
+DebugConfig/
+RTE/
+
+# IDE user settings
+*.uvoptx
+EventRecorderStub.scvd
+
+# OS generated
+.DS_Store
+Thumbs.db
