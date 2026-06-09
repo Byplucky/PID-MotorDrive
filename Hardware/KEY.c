@@ -1,14 +1,9 @@
 #include "stm32f10x.h"                  // Device header
 #include "Delay.h"
 
-/*全局变量，用于存储按键键码*/
+#define KEY_PIN GPIO_Pin_13
 uint8_t Key_Num;
 
-/**
-  * 函    数：按键初始化
-  * 参    数：无
-  * 返 回 值：无
-  */
 void Key_Init(void)
 {
 	/*开启时钟*/
@@ -17,16 +12,11 @@ void Key_Init(void)
 	/*GPIO初始化*/
 	GPIO_InitTypeDef GPIO_InitStructure;
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IPU;
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_1 | GPIO_Pin_14;
+	GPIO_InitStructure.GPIO_Pin =  KEY_PIN;
 	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
 	GPIO_Init(GPIOB, &GPIO_InitStructure);					//将PB10和PB11引脚初始化为上拉输入
 }
 
-/**
-  * 函    数：获取全局变量定义的按键键码
-  * 参    数：无
-  * 返 回 值：按键键码
-  */
 uint8_t Key_GetNum(void)
 {
 	uint8_t Temp;			//定义一个临时变量用于中转
@@ -40,30 +30,16 @@ uint8_t Key_GetNum(void)
 	return 0;				//如果if不成立，键码为0，则默认返回0
 }
 
-/**
-  * 函    数：获取按键状态
-  * 参    数：无
-  * 返 回 值：有按键按下，直接返回键码（非阻塞），没有按键按下，返回0
-  */
 uint8_t Key_GetState(void)
 {
-	if (GPIO_ReadInputDataBit(GPIOB, GPIO_Pin_1) == 0)		//如果PB1引脚电平为0
+	if (GPIO_ReadInputDataBit(GPIOB, KEY_PIN) == 0)		//如果PB1引脚电平为0
 	{
 		return 1;		//直接返回键码1
-	}
-	if (GPIO_ReadInputDataBit(GPIOB, GPIO_Pin_14) == 0)		//如果PB14引脚电平为0
-	{
-		return 2;		//直接返回键码2
 	}
 	return 0;			//没有if成立，表示没有按键按下，默认返回0
 }
 
-/**
-  * 函    数：用于驱动按键模块运行的自定义按键定时中断函数
-  * 参    数：无
-  * 返 回 值：无
-  * 注意事项：此函数必须在主程序中每隔1ms自动执行一次
-  */
+
 void Key_Tick(void)
 {
 	/*定义静态变量（默认初值为0，函数退出后保留值和存储空间）*/

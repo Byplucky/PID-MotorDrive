@@ -340,7 +340,7 @@
               <MiscControls>--no-multibyte-chars</MiscControls>
               <Define>USE_STDPERIPH_DRIVER</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Start;.\User;.\Library;.\System;.\Hardware</IncludePath>
+              <IncludePath>.\Start;.\User;.\Library;.\System;.\Hardware;.\Algorithm</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -728,6 +728,71 @@
               <FileName>AD.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Hardware\AD.h</FilePath>
+            </File>
+            <File>
+              <FileName>PWM.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\PWM.c</FilePath>
+            </File>
+            <File>
+              <FileName>PWM.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\PWM.h</FilePath>
+            </File>
+            <File>
+              <FileName>Motor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\Motor.c</FilePath>
+            </File>
+            <File>
+              <FileName>Motor.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\Motor.h</FilePath>
+            </File>
+            <File>
+              <FileName>Encode.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\Encode.c</FilePath>
+            </File>
+            <File>
+              <FileName>Encode.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\Encode.h</FilePath>
+            </File>
+            <File>
+              <FileName>RotatingButton.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\RotatingButton.c</FilePath>
+            </File>
+            <File>
+              <FileName>RotatingButton.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\RotatingButton.h</FilePath>
+            </File>
+            <File>
+              <FileName>Uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\Uart.c</FilePath>
+            </File>
+            <File>
+              <FileName>Uart.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\Uart.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Algorithm</GroupName>
+          <Files>
+            <File>
+              <FileName>PID.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Algorithm\PID.c</FilePath>
+            </File>
+            <File>
+              <FileName>PID.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Algorithm\PID.h</FilePath>
             </File>
           </Files>
         </Group>

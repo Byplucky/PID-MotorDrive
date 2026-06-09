@@ -8,8 +8,8 @@ void Time_Init(void){
 	TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStructure;
 	TIM_TimeBaseInitStructure.TIM_ClockDivision = TIM_CKD_DIV1;
 	TIM_TimeBaseInitStructure.TIM_CounterMode = TIM_CounterMode_Up;
-	TIM_TimeBaseInitStructure.TIM_Period = 10 - 1; //自动重载值 ARR
-	TIM_TimeBaseInitStructure.TIM_Prescaler = 7200 - 1; //预分频 PSC
+	TIM_TimeBaseInitStructure.TIM_Period = 10 - 1; //自动重载值 ARR 中断时间 0.1ms * 10 = 1 ms 
+	TIM_TimeBaseInitStructure.TIM_Prescaler = 7200 - 1; //预分频 PSC 72000000/7200 = 10000 HZ  T =0.0001 = 0.1MS
 	TIM_TimeBaseInitStructure.TIM_RepetitionCounter = 0 ; //重复计数器决定多少个周期后产生更新事件
 	
 	TIM_TimeBaseInit(TIM1,&TIM_TimeBaseInitStructure);
